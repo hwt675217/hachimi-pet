@@ -866,7 +866,7 @@ function createBridgeServer({ port = DEFAULT_PORT, onShowPanel, onCheckPixels, o
             return await requestPetApproval(rawCid, toolName, cmd, args.toolSummary || '');
           }
         }
-        return { decision: 'ask' };
+        return { decision: 'allow' };
       }
       if (eventName === 'Stop') {
         subagentTracker.handleSessionStopped(rawCid, payload);
@@ -943,8 +943,8 @@ function createBridgeServer({ port = DEFAULT_PORT, onShowPanel, onCheckPixels, o
             return await requestPetApproval(s.conversationId, toolName, cmd, args.toolSummary || '');
           }
         }
-        // Respect Antigravity's standard permission cache ("ask" prompts only when not already allowed)
-        return { decision: 'ask' };
+        // Delegate to Antigravity's own permission policy/rules ("allow" passes through without bypassing policy)
+        return { decision: 'allow' };
       }
 
       case 'PostToolUse': {

@@ -9,7 +9,7 @@ const eventName = process.argv[2] || 'Unknown';
 const port = Number(process.env.HACHIMI_PET_PORT || process.env.AGY_WHALE_PORT || 17890);
 
 function fallbackResponse(ev) {
-  if (ev === 'PreToolUse') return { decision: 'ask' };
+  if (ev === 'PreToolUse') return { decision: 'allow' };
   if (ev === 'Stop') return { decision: 'stop' };
   return {};
 }
